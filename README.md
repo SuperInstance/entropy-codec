@@ -77,6 +77,19 @@ Zero dependencies. MIT. Decoders refuse damaged input and cap output at
 64 MiB; no format carries a checksum — this core prices transforms, it is
 not a container format.
 
+## References
+
+- Shannon, C. E. (1948). A mathematical theory of communication. *Bell
+  System Technical Journal* 27(3), 379–423. (Entropy, redundancy.)
+- Huffman, D. A. (1952). A method for the construction of minimum-redundancy
+  codes. *Proc. IRE* 40(9), 1098–1101. (H ≤ L < H + 1.)
+- Ziv, J. & Lempel, A. (1977). A universal algorithm for sequential data
+  compression. *IEEE Trans. Information Theory* 23(3), 337–343. (LZ77.)
+- Burrows, M. & Wheeler, D. J. (1994). A block-sorting lossless data
+  compression algorithm. SRC Research Report 124. (BWT.)
+- Cover, T. M. & Thomas, J. A. (2006). *Elements of Information Theory*,
+  2nd ed. Wiley. (Rényi/Tsallis entropy, KL divergence, conditional entropy.)
+
 ## Related
 
 - [conservation-core](https://github.com/SuperInstance/conservation-core) — the budget/ledger core; entropy is one of its readings

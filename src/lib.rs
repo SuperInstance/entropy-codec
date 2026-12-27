@@ -47,6 +47,7 @@
 //! decode to wrong bytes (the narrow originals' `pack` formats detect that;
 //! this core prices transforms, it is not a container format).
 
+#![doc = include_str!("../README.md")]
 use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashMap};
 
