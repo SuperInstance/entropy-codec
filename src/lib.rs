@@ -48,6 +48,7 @@
 //! this core prices transforms, it is not a container format).
 
 #![doc = include_str!("../README.md")]
+#![forbid(unsafe_code)]
 use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashMap};
 
@@ -1002,6 +1003,11 @@ pub fn rank(data: &[u8]) -> Vec<Report> {
         .collect();
     reports.sort_by_key(|r| r.output_len);
     reports
+}
+
+/// Lego stud: Kraft-sum deviation of a Huffman length table (0.0 = complete code).
+pub fn max_constraint_error(lengths: &[u8; 256]) -> f64 {
+    (huffman::kraft_sum(lengths) - 1.0).abs()
 }
 
 #[cfg(test)]
