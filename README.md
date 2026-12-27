@@ -90,6 +90,22 @@ not a container format.
 - Cover, T. M. & Thomas, J. A. (2006). *Elements of Information Theory*,
   2nd ed. Wiley. (Rényi/Tsallis entropy, KL divergence, conditional entropy.)
 
+## Not this? Look next
+
+- Need bias-corrected entropy *estimation* from samples (Miller–Madow, jackknife, refusal when undersampled)? Use [entropy-estimators](https://github.com/SuperInstance/entropy-estimators). This crate computes H of given data/probabilities and prices codecs against it; it does not correct sampling bias.
+- Need a production container format (checksums, streaming, dictionary persistence)? Not here: no format carries a checksum, decoders refuse damaged input and cap output at 64 MiB. This core prices transforms (Store/Huffman/Rle/Lz77/BwtHuffman); hosts own containers.
+- Need arithmetic/range coding or ANS? Not implemented; Huffman redundancy R=L−H ∈ [0,1) is the priced quantity.
+
+## Goes with
+
+Recipe: data → `report`/`rank` prices every codec in bits against H → pick by redundancy R, not by habit → store the budget reading in [conservation-core](https://github.com/SuperInstance/conservation-core) if bits are a conserved budget. Upstream: [entropy-estimators](https://github.com/SuperInstance/entropy-estimators) `shannon_honest` supplies an honest H when data is a sample, refusing n<5·support instead of letting R be computed against fiction. `huffman::budget(data)` returns (H, L, R) directly.
+
+## Help improve / expand
+
+- Arithmetic coding behind the same `Codec` trait: done when parity tests assert its L against H on shared datasets and damaged-input refusal matches existing decoders.
+- Order-1/context model pricing: state context definition; conditional entropy already exists as a reading.
+- Any dataset where Huffman violates H ≤ L < H+1 falsifies the central claim — submit the bytes.
+
 ## Related
 
 - [conservation-core](https://github.com/SuperInstance/conservation-core) — the budget/ledger core; entropy is one of its readings
