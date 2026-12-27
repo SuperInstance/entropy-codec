@@ -1,6 +1,6 @@
 [package]
 name = "entropy-codec"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Entropy as budget, codecs as transforms ranked by measured redundancy R = L - H(X): one Huffman, RLE, LZ77, BWT+MTF+Huffman, zero dependencies"
 license = "MIT"

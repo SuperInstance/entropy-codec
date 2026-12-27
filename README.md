@@ -76,3 +76,7 @@ proving-ground numbers (ProArt + Thor, identical checksums) are in
 Zero dependencies. MIT. Decoders refuse damaged input and cap output at
 64 MiB; no format carries a checksum — this core prices transforms, it is
 not a container format.
+
+## Related
+
+- [conservation-core](https://github.com/SuperInstance/conservation-core) — the budget/ledger core; entropy is one of its readings
