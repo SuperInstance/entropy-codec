@@ -1,0 +1,21 @@
+[package]
+name = "entropy-codec"
+version = "0.1.0"
+edition = "2021"
+description = "Entropy as budget, codecs as transforms ranked by measured redundancy R = L - H(X): one Huffman, RLE, LZ77, BWT+MTF+Huffman, zero dependencies"
+license = "MIT"
+repository = "https://github.com/SuperInstance/entropy-codec"
+homepage = "https://github.com/SuperInstance/entropy-codec"
+documentation = "https://docs.rs/entropy-codec"
+readme = "README.md"
+keywords = ["entropy", "huffman", "compression", "redundancy", "information-theory"]
+categories = ["algorithms", "compression", "encoding"]
+
+[dependencies]
+
+# Parity against the narrow originals this reinvents (see README).
+# Dev-only: the published crate itself has zero dependencies.
+[dev-dependencies]
+compress-huffman-rs = "0.2.1"
+compression-algorithms = "0.2"
+huffman-entropy = "0.2"
